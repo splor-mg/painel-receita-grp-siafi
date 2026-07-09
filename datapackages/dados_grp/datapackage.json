@@ -1,0 +1,178 @@
+{
+  "name": "dados-armazem-grp",
+  "title": "GRP 2026",
+  "resources": [
+    {
+      "name": "alteracoes-orcamentarias",
+      "type": "table",
+      "path": "data-raw/alteracoes-orcamentarias.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "csv": {
+          "delimiter": ";"
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "Ano de Exercício",
+            "type": "integer",
+            "target": "ano"
+          },
+          {
+            "name": "Decreto Alteração GRP",
+            "type": "integer",
+            "target": "decreto"
+          },
+          {
+            "name": "UnidadeOrçam - Código",
+            "type": "string",
+            "target": "uo_cod"
+          },
+          {
+            "name": "ProjetoAtividade - Código",
+            "type": "integer",
+            "target": "acao_cod"
+          },
+          {
+            "name": "GrupoDespesa - Código",
+            "type": "string",
+            "target": "grupo_cod"
+          },
+          {
+            "name": "Modalidade - Código",
+            "type": "string",
+            "target": "modalidade_cod"
+          },
+          {
+            "name": "IAG - Código",
+            "type": "string",
+            "target": "iag_cod"
+          },
+          {
+            "name": "GrupoFonte - Código",
+            "type": "string",
+            "target": "grupofonte_cod"
+          },
+          {
+            "name": "FonteRecurso - Código",
+            "type": "string",
+            "target": "fonte_cod"
+          },
+          {
+            "name": "IPU - Código",
+            "type": "integer",
+            "target": "ipu_cod"
+          },
+          {
+            "name": "Valor Suplementação Orçamentária",
+            "type": "number",
+            "target": "vlr_suplementacao"
+          },
+          {
+            "name": "Valor Anulação Orçamentária",
+            "type": "number",
+            "target": "vlr_anulacao"
+          }
+        ]
+      },
+      "dpetl_extract": {
+        "mode": "email",
+        "mailbox": "INBOX",
+        "criteria": {
+          "subject": "dados-armazem-grp-alteracoes-orcamentarias-2026-03-11"
+        }
+      }
+    },
+    {
+      "name": "credito",
+      "type": "table",
+      "path": "data-raw/credito.csv",
+      "scheme": "file",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {
+        "csv": {
+          "delimiter": ";"
+        }
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "Ano de Exercício",
+            "type": "integer",
+            "target": "ano"
+          },
+          {
+            "name": "UnidadeOrçam - Código",
+            "type": "integer",
+            "target": "uo_cod"
+          },
+          {
+            "name": "ProjetoAtividade - Código",
+            "type": "integer",
+            "target": "acao_cod"
+          },
+          {
+            "name": "GrupoDespesa - Código",
+            "type": "integer",
+            "target": "grupo_cod"
+          },
+          {
+            "name": "Modalidade - Código",
+            "type": "string",
+            "target": "modalidade_cod"
+          },
+          {
+            "name": "IAG - Código",
+            "type": "integer",
+            "target": "iag_cod"
+          },
+          {
+            "name": "GrupoFonte - Código",
+            "type": "integer",
+            "target": "grupofonte_cod"
+          },
+          {
+            "name": "FonteRecurso - Código",
+            "type": "integer",
+            "target": "fonte_cod"
+          },
+          {
+            "name": "IPU - Código",
+            "type": "integer",
+            "target": "ipu_cod"
+          },
+          {
+            "name": "Valor Crédito Inicial",
+            "type": "number",
+            "target": "vlr_credito_inicial"
+          },
+          {
+            "name": "Valor Crédito Autorizado",
+            "type": "number",
+            "target": "vlr_credito_autorizado"
+          }
+        ]
+      },
+      "dpetl_extract": {
+        "mode": "email",
+        "mailbox": "INBOX",
+        "criteria": {
+          "subject": "dados-armazem-grp-credito-2026-03-11"
+        }
+      }
+    }
+  ],
+  "remote": {
+    "host": "raw.githubusercontent.com",
+    "user": "splor-mg",
+    "repo": "dados-armazem-grp-2026",
+    "ref": "main",
+    "sha": "c898d0b2b4efb07d6aa257848a0de6e5b2522c96"
+  }
+}
